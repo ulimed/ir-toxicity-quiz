@@ -1,0 +1,28 @@
+/* Fonts */
+
+@import url("https://fonts.googleapis.com/css?family=Bitter:400,700,400italic|Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic|Montserrat:100,200,300,400,500,600,700,800,900,100italic,200italic,300italic,400italic,500italic,600italic,700italic,800italic,900italic|Oswald:200,300,400,500,600,700|Inter:300,400,500,600,700|Old+Standard+TT:300,400,500,600,700|Playfair+Display:300,400,500,600,700|Roboto:300,400,500,600,700&subset=latin");
+
+@font-face {
+  font-family: "Icon brands 400";
+  src: url("https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626354b41c6e618039e0f2e1_fa-brands-400.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Icon solid 900";
+  src: url("https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626354b41c6e6142c0e0f2dd_fa-solid-900.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Muli";
+  src: url("https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626354b41c6e612bf3e0f2f9_Muli%20Bold.woff")
+    format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

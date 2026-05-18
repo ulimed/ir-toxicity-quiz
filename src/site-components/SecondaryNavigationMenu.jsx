@@ -1,0 +1,399 @@
+"use client";
+import React from "react";
+import { DEVLINK_SCOPE_CLASS } from "./devlinkScope";
+import Block from "./webflow_modules/Basic/components/Block";
+import DropdownLink from "./webflow_modules/Dropdown/components/DropdownLink";
+import DropdownList from "./webflow_modules/Dropdown/components/DropdownList";
+import DropdownToggle from "./webflow_modules/Dropdown/components/DropdownToggle";
+import DropdownWrapper from "./webflow_modules/Dropdown/components/DropdownWrapper";
+import FormBlockLabel from "./webflow_modules/Form/components/FormBlockLabel";
+import Icon from "./webflow_modules/Icon/components/Icon";
+import Image from "./webflow_modules/Basic/components/Image";
+import Link from "./webflow_modules/Basic/components/Link";
+import NavbarBrand from "./webflow_modules/Navbar/components/NavbarBrand";
+import NavbarButton from "./webflow_modules/Navbar/components/NavbarButton";
+import NavbarContainer from "./webflow_modules/Navbar/components/NavbarContainer";
+import NavbarLink from "./webflow_modules/Navbar/components/NavbarLink";
+import NavbarMenu from "./webflow_modules/Navbar/components/NavbarMenu";
+import NavbarWrapper from "./webflow_modules/Navbar/components/NavbarWrapper";
+import SearchButton from "./webflow_modules/Search/components/SearchButton";
+import SearchForm from "./webflow_modules/Search/components/SearchForm";
+import SearchInput from "./webflow_modules/Search/components/SearchInput";
+import Span from "./webflow_modules/Basic/components/Span";
+import * as _interactions from "./webflow_modules/interactions";
+
+const _interactionsData = JSON.parse(
+  '{"events":{"e-2":{"id":"e-2","name":"","animationType":"custom","eventTypeId":"PAGE_SCROLL","action":{"id":"","actionTypeId":"GENERAL_CONTINUOUS_ACTION","config":{"actionListId":"a-9","affectedElements":{},"duration":0}},"mediaQueries":["main"],"target":{"id":"wf-page-id","appliesTo":"PAGE","styleBlockIds":[]},"targets":[{"id":"wf-page-id","appliesTo":"PAGE","styleBlockIds":[]}],"config":[{"continuousParameterGroupId":"a-9-p","smoothing":0,"startsEntering":true,"addStartOffset":false,"addOffsetValue":50,"startsExiting":false,"addEndOffset":false,"endOffsetValue":50}],"createdOn":1638199413126},"e-62":{"id":"e-62","name":"","animationType":"custom","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-63"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"b4528ea7-433a-9461-d623-a0d243c2591d","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"b4528ea7-433a-9461-d623-a0d243c2591d","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639409700140},"e-64":{"id":"e-64","name":"","animationType":"custom","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-12","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-65"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"b4528ea7-433a-9461-d623-a0d243c25919","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"b4528ea7-433a-9461-d623-a0d243c25919","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639410058077},"e-66":{"id":"e-66","name":"","animationType":"preset","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-12","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-67"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"626354b41c6e61e7afe0f340|8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"626354b41c6e61e7afe0f340|8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639410358460},"e-68":{"id":"e-68","name":"","animationType":"preset","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-69"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"626354b41c6e61e7afe0f340|4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"626354b41c6e61e7afe0f340|4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639410398554},"e-70":{"id":"e-70","name":"","animationType":"preset","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-71"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"626354b41c6e6169d4e0f2bb|d46101ad-f9b0-a7ed-50a0-4ae2e89db0b2","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"626354b41c6e6169d4e0f2bb|d46101ad-f9b0-a7ed-50a0-4ae2e89db0b2","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639413007896},"e-72":{"id":"e-72","name":"","animationType":"custom","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-12","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-73"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639475552044},"e-74":{"id":"e-74","name":"","animationType":"custom","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-75"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639475565852},"e-132":{"id":"e-132","name":"","animationType":"custom","eventTypeId":"DROPDOWN_OPEN","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-15","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-133"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"83686f97-feca-7efe-e142-8bc3d439f233","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"83686f97-feca-7efe-e142-8bc3d439f233","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657461579},"e-133":{"id":"e-133","name":"","animationType":"custom","eventTypeId":"DROPDOWN_CLOSE","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-16","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-132"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"83686f97-feca-7efe-e142-8bc3d439f233","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"83686f97-feca-7efe-e142-8bc3d439f233","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657461586},"e-134":{"id":"e-134","name":"","animationType":"custom","eventTypeId":"DROPDOWN_OPEN","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-15","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-135"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"b4528ea7-433a-9461-d623-a0d243c25934","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"b4528ea7-433a-9461-d623-a0d243c25934","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657474312},"e-135":{"id":"e-135","name":"","animationType":"custom","eventTypeId":"DROPDOWN_CLOSE","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-16","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-134"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"b4528ea7-433a-9461-d623-a0d243c25934","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"b4528ea7-433a-9461-d623-a0d243c25934","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657474322},"e-136":{"id":"e-136","name":"","animationType":"custom","eventTypeId":"DROPDOWN_OPEN","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-15","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-137"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"11c8f294-e266-0b81-f828-f0051d5ecceb","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"11c8f294-e266-0b81-f828-f0051d5ecceb","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657489802},"e-137":{"id":"e-137","name":"","animationType":"custom","eventTypeId":"DROPDOWN_CLOSE","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-16","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-136"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"11c8f294-e266-0b81-f828-f0051d5ecceb","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"11c8f294-e266-0b81-f828-f0051d5ecceb","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1639657489807},"e-173":{"id":"e-173","name":"","animationType":"custom","eventTypeId":"PAGE_SCROLL","action":{"id":"","actionTypeId":"GENERAL_CONTINUOUS_ACTION","config":{"actionListId":"a-10","affectedElements":{},"duration":0}},"mediaQueries":["medium","small","tiny"],"target":{"id":"wf-page-id","appliesTo":"PAGE","styleBlockIds":[]},"targets":[{"id":"wf-page-id","appliesTo":"PAGE","styleBlockIds":[]}],"config":[{"continuousParameterGroupId":"a-10-p","smoothing":0,"startsEntering":true,"addStartOffset":false,"addOffsetValue":50,"startsExiting":false,"addEndOffset":false,"endOffsetValue":50}],"createdOn":1640367929020},"e-181":{"id":"e-181","name":"","animationType":"custom","eventTypeId":"DROPDOWN_OPEN","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-15","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-182"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"c81a15b3-1ba9-df93-c431-e228d10c7fb0","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"c81a15b3-1ba9-df93-c431-e228d10c7fb0","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1640369685433},"e-182":{"id":"e-182","name":"","animationType":"custom","eventTypeId":"DROPDOWN_CLOSE","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-16","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-181"}},"mediaQueries":["medium","small","tiny"],"target":{"id":"c81a15b3-1ba9-df93-c431-e228d10c7fb0","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"c81a15b3-1ba9-df93-c431-e228d10c7fb0","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1640369685438},"e-1043":{"id":"e-1043","name":"","animationType":"custom","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-1044"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"caecf27d-098f-4084-f8ab-a12eca8271ff","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"caecf27d-098f-4084-f8ab-a12eca8271ff","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1641299495678},"e-1818":{"id":"e-1818","name":"","animationType":"preset","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-12","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-1819"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"68d6e4caf09431036626fcb1|8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"68d6e4caf09431036626fcb1|8fed2ee4-2db2-929d-ef23-0ce72f666367","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1758913738904},"e-1820":{"id":"e-1820","name":"","animationType":"preset","eventTypeId":"MOUSE_CLICK","action":{"id":"","actionTypeId":"GENERAL_START_ACTION","config":{"delay":0,"easing":"","duration":0,"actionListId":"a-11","affectedElements":{},"playInReverse":false,"autoStopEventId":"e-1821"}},"mediaQueries":["main","medium","small","tiny"],"target":{"id":"68d6e4caf09431036626fcb1|4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]},"targets":[{"id":"68d6e4caf09431036626fcb1|4742933f-f9d3-f352-66a2-b5b7b5ef2e39","appliesTo":"ELEMENT","styleBlockIds":[]}],"config":{"loop":false,"playInReverse":false,"scrollOffsetValue":null,"scrollOffsetUnit":null,"delay":null,"direction":null,"effectIn":null},"createdOn":1758913738904}},"actionLists":{"a-9":{"id":"a-9","title":"Main Navigation Animation","continuousParameterGroups":[{"id":"a-9-p","type":"SCROLL_PROGRESS","parameterLabel":"Scroll","continuousActionGroups":[{"keyframe":1.99,"actionItems":[{"id":"a-9-n-4","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".navigation-link","selectorGuids":["8251b6e8-e0a0-61d6-dae8-b98aa47b438c"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-9-n-9","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-item-toggle","selectorGuids":["98fc0db6-4851-513f-7cd7-86f1bf42d9b3"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-9-n-12","actionTypeId":"STYLE_OPACITY","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".brand-logo-brown","selectorGuids":["da205c49-e398-4d29-27dc-9ef8c3d1df3e"]},"value":0,"unit":""}},{"id":"a-9-n-13","actionTypeId":"STYLE_OPACITY","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".brand-logo-white","selectorGuids":["1d78297c-a6cf-7c9a-866d-8ad1b75a3fe9"]},"value":1,"unit":""}},{"id":"a-9-n-15","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"","rValue":255,"bValue":255,"gValue":255,"aValue":0.4}},{"id":"a-9-n-17","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-9-n-19","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-quantity","selectorGuids":["737bc9bc-8398-0451-d7f6-edcd8ca70418"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-9-n-23","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".book-now-button.book-now-button-menu","selectorGuids":["30f5046d-7134-9761-58fa-cec209e5c6ed","40bb9714-f7c2-bb12-2a08-7d35d838631b"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-9-n-25","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".book-now-button.book-now-button-menu","selectorGuids":["30f5046d-7134-9761-58fa-cec209e5c6ed","40bb9714-f7c2-bb12-2a08-7d35d838631b"]},"globalSwatchId":"","rValue":255,"bValue":255,"gValue":255,"aValue":0.4}},{"id":"a-9-n-27","actionTypeId":"STYLE_BACKGROUND_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".main-navigation-menu","selectorGuids":["3e9acc6a-b079-3f45-c0a6-6a5cd2a13206"]},"globalSwatchId":"","rValue":0,"bValue":0,"gValue":0,"aValue":0}}]},{"keyframe":2,"actionItems":[{"id":"a-9-n-3","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".navigation-link","selectorGuids":["8251b6e8-e0a0-61d6-dae8-b98aa47b438c"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-9-n-10","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-item-toggle","selectorGuids":["98fc0db6-4851-513f-7cd7-86f1bf42d9b3"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-9-n-11","actionTypeId":"STYLE_OPACITY","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".brand-logo-brown","selectorGuids":["da205c49-e398-4d29-27dc-9ef8c3d1df3e"]},"value":1,"unit":""}},{"id":"a-9-n-14","actionTypeId":"STYLE_OPACITY","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".brand-logo-white","selectorGuids":["1d78297c-a6cf-7c9a-866d-8ad1b75a3fe9"]},"value":0,"unit":""}},{"id":"a-9-n-16","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"","rValue":0,"bValue":0,"gValue":0,"aValue":0.1}},{"id":"a-9-n-18","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-9-n-20","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-quantity","selectorGuids":["737bc9bc-8398-0451-d7f6-edcd8ca70418"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-9-n-24","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".book-now-button.book-now-button-menu","selectorGuids":["30f5046d-7134-9761-58fa-cec209e5c6ed","40bb9714-f7c2-bb12-2a08-7d35d838631b"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-9-n-26","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".book-now-button.book-now-button-menu","selectorGuids":["30f5046d-7134-9761-58fa-cec209e5c6ed","40bb9714-f7c2-bb12-2a08-7d35d838631b"]},"globalSwatchId":"","rValue":0,"bValue":0,"gValue":0,"aValue":0.1}},{"id":"a-9-n-28","actionTypeId":"STYLE_BACKGROUND_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".main-navigation-menu","selectorGuids":["3e9acc6a-b079-3f45-c0a6-6a5cd2a13206"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}}]}]}],"createdOn":1639134608177},"a-10":{"id":"a-10","title":"Navigation Mobile","continuousParameterGroups":[{"id":"a-10-p","type":"SCROLL_PROGRESS","parameterLabel":"Scroll","continuousActionGroups":[{"keyframe":1.9,"actionItems":[{"id":"a-10-n-4","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-10-n-6","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-10-n-8","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-quantity","selectorGuids":["737bc9bc-8398-0451-d7f6-edcd8ca70418"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-10-n-10","actionTypeId":"STYLE_BACKGROUND_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-container","selectorGuids":["66fbf0f3-5234-17c6-6941-c8a7843a956a"]},"globalSwatchId":"","rValue":0,"bValue":0,"gValue":0,"aValue":0}},{"id":"a-10-n-13","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-burger-button","selectorGuids":["bfe6482c-1cc8-08f8-92c8-ae598767cbad"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}}]},{"keyframe":2,"actionItems":[{"id":"a-10-n-5","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-10-n-7","actionTypeId":"STYLE_BORDER","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-button-light","selectorGuids":["1bb113f5-6189-7fc9-e71f-89689c72091c"]},"globalSwatchId":"","rValue":0,"bValue":0,"gValue":0,"aValue":0.4}},{"id":"a-10-n-9","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".cart-quantity","selectorGuids":["737bc9bc-8398-0451-d7f6-edcd8ca70418"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}},{"id":"a-10-n-11","actionTypeId":"STYLE_BACKGROUND_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-container","selectorGuids":["66fbf0f3-5234-17c6-6941-c8a7843a956a"]},"globalSwatchId":"46d38b0f","rValue":255,"bValue":255,"gValue":255,"aValue":1}},{"id":"a-10-n-12","actionTypeId":"STYLE_TEXT_COLOR","config":{"delay":0,"easing":"","duration":500,"target":{"selector":".menu-burger-button","selectorGuids":["bfe6482c-1cc8-08f8-92c8-ae598767cbad"]},"globalSwatchId":"2b8fcade","rValue":0,"bValue":0,"gValue":0,"aValue":1}}]}]}],"createdOn":1639385050690},"a-11":{"id":"a-11","title":"Open Search Block","actionItemGroups":[{"actionItems":[{"id":"a-11-n","actionTypeId":"GENERAL_DISPLAY","config":{"delay":0,"easing":"","duration":0,"target":{"selector":".search-content","selectorGuids":["8537eb3d-0b7c-66f2-9bc0-eb63276b9078"]},"value":"flex"}}]}],"useFirstGroupAsInitialState":false,"createdOn":1639409664654},"a-12":{"id":"a-12","title":"Closed Search Block","actionItemGroups":[{"actionItems":[{"id":"a-12-n","actionTypeId":"GENERAL_DISPLAY","config":{"delay":0,"easing":"","duration":0,"target":{"useEventTarget":"PARENT","selector":".search-content","selectorGuids":["8537eb3d-0b7c-66f2-9bc0-eb63276b9078"]},"value":"none"}}]}],"useFirstGroupAsInitialState":false,"createdOn":1639409931972},"a-15":{"id":"a-15","title":"Dropdown Menu Open","actionItemGroups":[{"actionItems":[{"id":"a-15-n","actionTypeId":"STYLE_SIZE","config":{"delay":0,"easing":"","duration":500,"target":{"useEventTarget":"CHILDREN","selector":".menu-dropdown-list","selectorGuids":["f1d30522-6d23-0bb8-cbca-3a0e4334b4e3"]},"heightValue":0,"widthUnit":"PX","heightUnit":"px","locked":false}}]},{"actionItems":[{"id":"a-15-n-2","actionTypeId":"STYLE_SIZE","config":{"delay":0,"easing":"","duration":500,"target":{"useEventTarget":"CHILDREN","selector":".menu-dropdown-list","selectorGuids":["f1d30522-6d23-0bb8-cbca-3a0e4334b4e3"]},"widthUnit":"PX","heightUnit":"AUTO","locked":false}}]}],"useFirstGroupAsInitialState":true,"createdOn":1639655145444},"a-16":{"id":"a-16","title":"Dropdown Menu Close","actionItemGroups":[{"actionItems":[{"id":"a-16-n","actionTypeId":"STYLE_SIZE","config":{"delay":0,"easing":"","duration":500,"target":{"useEventTarget":"CHILDREN","selector":".menu-dropdown-list","selectorGuids":["f1d30522-6d23-0bb8-cbca-3a0e4334b4e3"]},"heightValue":0,"widthUnit":"PX","heightUnit":"px","locked":false}}]}],"useFirstGroupAsInitialState":false,"createdOn":1639655204795}},"site":{"mediaQueries":[{"key":"main","min":992,"max":10000},{"key":"medium","min":768,"max":991},{"key":"small","min":480,"max":767},{"key":"tiny","min":0,"max":479}]}}'
+);
+
+export function SecondaryNavigationMenu({
+  buttonLink = {
+    href: "https://iriswellness.center/template/appointment",
+  },
+
+  linkText = "650-995-2568",
+  menuTitlesVisibility = true,
+}) {
+  _interactions.useInteractions(_interactionsData);
+
+  return (
+    <div
+      className={DEVLINK_SCOPE_CLASS}
+      style={{
+        display: "contents",
+      }}
+    >
+      <NavbarWrapper
+        className={"secondary-navigation-menu"}
+        config={{
+          animation: "over-left",
+          collapse: "medium",
+          docHeight: false,
+          duration: 400,
+          easing: "ease",
+          easing2: "ease",
+          noScroll: false,
+        }}
+        tag={"div"}
+      >
+        <Block className={"search-content"} tag={"div"}>
+          <SearchForm action={"/search"} className={"search"}>
+            <Block className={"search-input-content"} tag={"div"}>
+              <SearchInput
+                autoFocus={false}
+                className={"search-input"}
+                disabled={false}
+                id={"search"}
+                maxLength={256}
+                name={"query"}
+                placeholder={"Enter Keyword"}
+                required={true}
+                type={"search"}
+              />
+            </Block>
+            <FormBlockLabel className={"field-label"} htmlFor={"search-2"}>
+              {"Input your search keywords and press Enter."}
+            </FormBlockLabel>
+            <SearchButton
+              className={"button primary-button"}
+              type={"submit"}
+              value={"Search"}
+            />
+            <Block
+              className={"search-cross"}
+              data-w-id={"8fed2ee4-2db2-929d-ef23-0ce72f666367"}
+              tag={"div"}
+            >
+              {""}
+            </Block>
+          </SearchForm>
+        </Block>
+        <Block className={"navigation-additionl-section"} tag={"div"}>
+          <Block
+            className={"navigation-additionl-section-container"}
+            tag={"div"}
+          >
+            <Block className={"phone-and-email"} tag={"div"}>
+              <Block className={"phone-container"} tag={"div"}>
+                <Block className={"phone-icon"} tag={"div"}>
+                  {""}
+                </Block>
+                <Link
+                  block={""}
+                  button={false}
+                  options={{
+                    href: "tel:+18329757045",
+                  }}
+                >
+                  {linkText}
+                </Link>
+              </Block>
+              <Block className={"email-container"} tag={"div"}>
+                <Block className={"email-icon"} tag={"div"}>
+                  {""}
+                </Block>
+                <Link
+                  block={""}
+                  button={false}
+                  options={{
+                    href: "mailto:spacenter@rela.com",
+                  }}
+                >
+                  {"info@iriswellness.center"}
+                </Link>
+              </Block>
+            </Block>
+            <Block className={"search-and-socials"} tag={"div"}>
+              <Block
+                className={"search-icon dark-text"}
+                data-w-id={"caecf27d-098f-4084-f8ab-a12eca8271ff"}
+                tag={"div"}
+              >
+                {""}
+              </Block>
+              <Block className={"socials-links"} tag={"div"}>
+                <Link
+                  block={""}
+                  button={false}
+                  className={"socials-link dark-text"}
+                  options={{
+                    href: "#",
+                  }}
+                  rel={"noopener noreferrer"}
+                >
+                  {""}
+                </Link>
+                <Link
+                  block={""}
+                  button={false}
+                  className={"socials-link dark-text"}
+                  options={{
+                    href: "#",
+                  }}
+                  rel={"noopener noreferrer"}
+                >
+                  {""}
+                </Link>
+                <Link
+                  block={""}
+                  button={false}
+                  className={"socials-link dark-text"}
+                  options={{
+                    href: "#",
+                  }}
+                  rel={"noopener noreferrer"}
+                >
+                  {""}
+                </Link>
+                <Link
+                  block={""}
+                  button={false}
+                  className={"socials-link dark-text"}
+                  options={{
+                    href: "#",
+                  }}
+                  rel={"noopener noreferrer"}
+                >
+                  {""}
+                </Link>
+                <Link
+                  block={""}
+                  button={false}
+                  className={"socials-link dark-text"}
+                  options={{
+                    href: "#",
+                  }}
+                  rel={"noopener noreferrer"}
+                >
+                  {""}
+                </Link>
+              </Block>
+            </Block>
+          </Block>
+        </Block>
+        <NavbarContainer
+          className={"menu-container menu-with-border"}
+          tag={"div"}
+        >
+          <Block className={"navigation-content"} tag={"div"}>
+            <NavbarButton className={"menu-burger-button"} tag={"div"}>
+              <Icon
+                className={"icon-10"}
+                widget={{
+                  type: "icon",
+                  icon: "nav-menu",
+                }}
+              />
+            </NavbarButton>
+            <Block className={"brand-container"} tag={"div"}>
+              <NavbarBrand
+                className={"brand secondary-navigation-brand"}
+                options={{
+                  href: "https://iriswellness.center/",
+                }}
+              >
+                <Block className={"brand-logo"} tag={"div"}>
+                  <Image
+                    alt={""}
+                    className={"brand-logo-brown logo-show"}
+                    height={"auto"}
+                    loading={"lazy"}
+                    src={
+                      "https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626756fd7e721b4b51f851a0_Iris%20Wellness%20-%20white%20background%20.jpg"
+                    }
+                    width={"87"}
+                  />
+                </Block>
+              </NavbarBrand>
+            </Block>
+            <Block className={"navigation-menu-button-content"} tag={"div"}>
+              <Block
+                className={"navigation-menu navigation-menu-content"}
+                tag={"div"}
+              >
+                <Block className={"navbar-bottom-content"} tag={"div"}>
+                  <Link
+                    block={"inline"}
+                    button={false}
+                    className={"logo-brown-link navbar-bottom-link"}
+                    options={{
+                      href: "https://iriswellness.center/",
+                    }}
+                  >
+                    <Image
+                      alt={"rela-logo\n"}
+                      className={"rela-logo-brown"}
+                      height={"auto"}
+                      loading={"lazy"}
+                      src={
+                        "https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626354b41c6e616ba5e0f2e7_Vector_Smart_Object_copy.png"
+                      }
+                      width={"auto"}
+                    />
+                  </Link>
+                  <Block className={"navigation-menu"} tag={"div"}>
+                    <NavbarMenu
+                      className={"navigation-menu-content"}
+                      role={"navigation"}
+                      tag={"nav"}
+                    >
+                      <DropdownWrapper
+                        className={"menu-item"}
+                        data-w-id={"c81a15b3-1ba9-df93-c431-e228d10c7fb0"}
+                        delay={"0"}
+                        hover={true}
+                        tag={"div"}
+                      >
+                        <DropdownToggle
+                          className={"menu-item-toggle dark-text"}
+                          tag={"div"}
+                        />
+                        <DropdownList
+                          className={"menu-dropdown-list"}
+                          tag={"nav"}
+                        >
+                          <Block className={"menu-link-container"} tag={"div"}>
+                            <DropdownLink
+                              className={"dropdown-link"}
+                              options={{
+                                href: "https://iriswellness.center/template/membership",
+                              }}
+                            >
+                              <Span className={"text-span"}>{""}</Span>
+                              {" MEMBERSHIP"}
+                            </DropdownLink>
+                          </Block>
+                          <Block className={"menu-link-container"} tag={"div"}>
+                            <DropdownLink
+                              className={"dropdown-link"}
+                              options={{
+                                href: "https://iriswellness.center/gift-certificates",
+                              }}
+                            >
+                              <Span className={"text-span"}>{""}</Span>
+                              {" gift cards"}
+                            </DropdownLink>
+                          </Block>
+                          <Block className={"menu-link-container"} tag={"div"}>
+                            <DropdownLink
+                              className={"dropdown-link"}
+                              options={{
+                                href: "https://iriswellness.center/template/packages",
+                              }}
+                            >
+                              <Span className={"text-span"}>
+                                {" packages"}
+                              </Span>
+                            </DropdownLink>
+                          </Block>
+                        </DropdownList>
+                      </DropdownWrapper>
+                      <NavbarLink
+                        className={"navigation-link dark-text"}
+                        options={{
+                          href: "https://iriswellness.center/blog",
+                        }}
+                      >
+                        {"ENGLISH"}
+                      </NavbarLink>
+                      <Block className={"book-now-button-content"} tag={"div"}>
+                        <Link
+                          block={""}
+                          button={true}
+                          className={"book-now-button book-now-small-button"}
+                          options={{
+                            href: "#",
+                          }}
+                        >
+                          {"BOOK NOW!"}
+                        </Link>
+                      </Block>
+                    </NavbarMenu>
+                  </Block>
+                  <Link
+                    block={""}
+                    button={true}
+                    className={
+                      "book-now-button-dark navigation-bottom-content-button"
+                    }
+                    options={{
+                      href: "#",
+                    }}
+                  >
+                    {"BOOK NOW!"}
+                  </Link>
+                </Block>
+              </Block>
+            </Block>
+            <Block
+              className={"brand-container brand-on-tablen-mobile"}
+              tag={"div"}
+            >
+              <NavbarBrand
+                className={"brand"}
+                options={{
+                  href: "https://iriswellness.center/",
+                }}
+              >
+                <Block className={"brand-logo"} tag={"div"}>
+                  <Image
+                    alt={"rela-logo-big-light"}
+                    className={"brown-logo logo-hide"}
+                    height={"53"}
+                    loading={"lazy"}
+                    src={
+                      "https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626354b41c6e61f05de0f2df_main_menu_logo.png"
+                    }
+                    width={"87"}
+                  />
+                  <Image
+                    alt={""}
+                    className={"brand-logo-brown logo-show"}
+                    height={"auto"}
+                    loading={"lazy"}
+                    src={
+                      "https://cdn.prod.website-files.com/626354b31c6e615264e0f2b8/626756fd7e721b4b51f851a0_Iris%20Wellness%20-%20white%20background%20.jpg"
+                    }
+                    width={"87"}
+                  />
+                </Block>
+              </NavbarBrand>
+            </Block>
+            <Block className={"navigation-buttons-container"} tag={"div"}>
+              <Link
+                block={""}
+                button={true}
+                className={
+                  "button primary-button navigation-menu-button-responsive"
+                }
+                options={buttonLink}
+              >
+                {"BOOK NOW!"}
+              </Link>
+            </Block>
+          </Block>
+        </NavbarContainer>
+      </NavbarWrapper>
+    </div>
+  );
+}
